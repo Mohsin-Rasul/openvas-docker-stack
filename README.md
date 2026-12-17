@@ -1,4 +1,3 @@
-
 # Containerized OpenVAS Vulnerability Management Lab
 
 ## Overview
@@ -8,8 +7,8 @@ The project also includes a sample XML vulnerability report for analysis and tes
 
 ## Repository Structure
 * **`compose.yaml`**: The Docker Compose configuration file orchestrating the OpenVAS services and dependencies.
-* **`real_openvas_report.xml`**: A sample vulnerability assessment report exported directly from the scanner.
-* **`Instructions.odt`**: Documentation and setup guidelines for deploying and utilizing the environment.
+* **`sample-reports/real_openvas_report.xml`**: A sample vulnerability assessment report exported directly from the scanner.
+* **`docs/Instructions.odt`**: Documentation and setup guidelines for deploying and utilizing the environment.
 * **`LICENSE`**: Open-source licensing information.
 
 ## Prerequisites
@@ -23,28 +22,25 @@ To deploy this infrastructure, ensure you have the following installed on your h
    ```bash
    git clone https://github.com/Mohsin-Rasul/openvas-docker-stack.git
    cd openvas-docker-stack
-
    ```
 
 2. **Deploy the stack:**
 Execute the following command to download the necessary images and start the services in the background:
    ```bash
    docker compose up -d
-
-    ```
+   ```
 
 
 3. **Verify container health:**
 Check the status of your deployment to ensure the OpenVAS manager, scanner, and web interface are running correctly:
    ```bash
    docker compose ps
-
    ```
 
 
 
 ## Usage
 
-Once the containers are successfully running, you can access the Greenbone Security Assistant (GSA) web interface (typically on port 9392, depending on your `compose.yaml` mapping).
+Once the containers are successfully running, you can access the Greenbone Security Assistant (GSA) web interface at `https://127.0.0.1:9392` (`compose.yaml` binds it to localhost only).
 
-From the dashboard, you can configure target networks, schedule automated scans, or import the provided `real_openvas_report.xml` to analyze the vulnerability findings, CVSS scores, and remediation steps.
+From the dashboard, you can configure target networks, schedule automated scans, or import the provided `sample-reports/real_openvas_report.xml` to analyze the vulnerability findings, CVSS scores, and remediation steps.
